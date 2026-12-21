@@ -1,0 +1,144 @@
+name: 8.8.8 Hourly Arrival
+
+on:
+  schedule:
+    - cron: '2 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Run isolated artist and validate without committing or pushing'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  copilot-requests: write
+
+concurrency:
+  group: 8-8-8-hourly-arrival
+  cancel-in-progress: false
+
+jobs:
+  arrival:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout edition-01
+        uses: actions/checkout@v4
+        with:
+          ref: edition-01
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Detect artist backend
+        id: config
+        env:
+          ARTIST_API_KEY: ${{ secrets.ARTIST_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          ARTIST_BACKEND: ${{ vars.ARTIST_BACKEND }}
+        run: |
+          if [ "${ARTIST_BACKEND}" = "copilot" ]; then
+            echo "use_copilot=true" >> "$GITHUB_OUTPUT"
+          elif [ "${ARTIST_BACKEND}" = "openai" ] || [ -n "${ARTIST_API_KEY}" ] || [ -n "${HF_TOKEN}" ]; then
+            echo "use_copilot=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "use_copilot=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Node.js
+        if: ${{ steps.config.outputs.use_copilot == 'true' }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install GitHub Copilot CLI
+        if: ${{ steps.config.outputs.use_copilot == 'true' }}
+        run: npm install -g @github/copilot
+
+      - name: Run isolated arrival controller
+        id: controller
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          ARTIST_API_KEY: ${{ secrets.ARTIST_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          ARTIST_API_URL: ${{ vars.ARTIST_API_URL }}
+          ARTIST_MODEL: ${{ vars.ARTIST_MODEL }}
+          ARTIST_BACKEND: ${{ vars.ARTIST_BACKEND }}
+        run: |
+          set -euo pipefail
+          PINNED_HEAD=$(git rev-parse HEAD)
+          echo "pinned_head=$PINNED_HEAD" >> "$GITHUB_OUTPUT"
+
+          DRY_FLAG=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            DRY_FLAG="--dry-run"
+          fi
+
+          RESULT=$(python3 automation/controller.py \
+            --root . \
+            --run-id "${GITHUB_RUN_ID}" \
+            ${DRY_FLAG})
+          echo "$RESULT"
+          echo "$RESULT" > "${RUNNER_TEMP}/arrival_result.json"
+
+      - name: Commit and push atomic turn
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          set -euo pipefail
+          PINNED_HEAD="${{ steps.controller.outputs.pinned_head }}"
+          OUTCOME=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["outcome"])' "${RUNNER_TEMP}/arrival_result.json")
+
+          if [ "$OUTCOME" != "applied" ]; then
+            echo "Outcome is '$OUTCOME'; nothing to commit."
+            exit 0
+          fi
+
+          DEADLINE=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["deadline"])' "${RUNNER_TEMP}/arrival_result.json")
+          NOW_EPOCH=$(date -u +%s)
+          DEADLINE_EPOCH=$(date -u -d "$DEADLINE" +%s)
+          if [ "$NOW_EPOCH" -ge "$DEADLINE_EPOCH" ]; then
+            echo "Slot closed before publication ($NOW_EPOCH >= $DEADLINE_EPOCH); aborting push."
+            exit 0
+          fi
+
+          REMOTE_HEAD=$(git ls-remote origin refs/heads/edition-01 | awk '{print $1}')
+          if [ "$REMOTE_HEAD" != "$PINNED_HEAD" ]; then
+            echo "Remote edition-01 moved ($REMOTE_HEAD != $PINNED_HEAD); refusing to overwrite."
+            exit 1
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          python3 - "${RUNNER_TEMP}/arrival_result.json" <<'PY'
+          import json, subprocess, sys
+          data = json.load(open(sys.argv[1]))
+          files = data["files"]
+          subprocess.run(["git", "add", "--", *files], check=True)
+          subprocess.run(["git", "commit", "-m", data["commit_message"]], check=True)
+          PY
+
+          NOW_EPOCH=$(date -u +%s)
+          if [ "$NOW_EPOCH" -ge "$DEADLINE_EPOCH" ]; then
+            echo "Slot closed immediately before push; aborting without pushing."
+            exit 0
+          fi
+
+          git push origin HEAD:refs/heads/edition-01
+
+      - name: Write run summary
+        if: ${{ always() }}
+        run: |
+          if [ -f "${RUNNER_TEMP}/arrival_result.json" ]; then
+            {
+              echo "### 8 / 8 / 8 Arrival"
+              echo '```json'
+              cat "${RUNNER_TEMP}/arrival_result.json"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi

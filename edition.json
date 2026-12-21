@@ -15,8 +15,8 @@
   "slots_per_channel": 8,
   "canvas_reset": false,
   "artist_context": "current canvas, assigned channel, charter, action schema",
-  "artist_context_isolation": "fresh read-only subagent invocation without conversation history; shared tool environment is not a security sandbox",
+  "artist_context_isolation": "fresh isolated invocation in empty temporary directory containing only canvas.png; no conversation history or repo files",
   "founding_mark": "operator-authored in slot 0",
-  "scheduler": "Antigravity Scheduled Triggers",
+  "scheduler": "GitHub Actions (.github/workflows/hourly-arrival.yml)",
   "charter_version": "1.0.0"
 }

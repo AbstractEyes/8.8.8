@@ -1,27 +1,27 @@
 # One arrival
 
-This is the operator procedure for `AbstractEyes/8.8.8`, branch `edition-01` (forked from the `f46aaf9` baseline of `0xF1FA/8.8.8`). It is not an artist prompt. The owner authorized repository setup and continuing hourly contributions. Use the connected `gh` CLI and `git`; no external provider API key is required. The scheduled trigger is the controller, and a fresh read-only subagent invocation makes the artistic decision.
+This is the operator procedure for `AbstractEyes/8.8.8`, branch `edition-01` (forked from the `f46aaf9` baseline of `0xF1FA/8.8.8`). It is not an artist prompt. The owner authorized repository setup and continuing hourly contributions. The hourly schedule runs in GitHub Actions (`.github/workflows/hourly-arrival.yml`) using `automation/controller.py` and the repository's built-in `GITHUB_TOKEN`.
 
 ## Rehydrate
 
-1. Read the actual UTC clock (`date -u +%Y-%m-%dT%H:%M:%SZ`). Query `gh api repos/AbstractEyes/8.8.8/branches/edition-01 --jq .commit.sha` and keep that pinned head commit SHA.
-2. Clone or fetch `AbstractEyes/8.8.8` into a fresh temporary working directory (`WORKDIR`) and check out that exact pinned head SHA on branch `edition-01`. Do not rely on a surviving scratch directory, cached image, or an earlier conversation's state. Refuse hostile `.llm` paths.
-3. Read `AGENTS.md`, this procedure, `edition.json`, `artist/CHARTER.md`, and `artist/action.schema.json` from `WORKDIR` without printing compressed pixel or base64 data into the conversation. Materialize the render: `python3 engine.py materialize --root WORKDIR`. Copy `WORKDIR/state/current.png` to an anonymized scratch path outside the repository (e.g. `SCRATCH/canvas.png`). Run `python3 engine.py inspect --root WORKDIR --now ACTUAL_UTC_ISO`. Use its `slot`, `channel`, `base_hash`, `deadline`, and eligibility. The edition starts `2026-12-21T23:00:00Z`. Slots are elapsed UTC hours; local daylight-saving changes do not reset the cycle.
+1. Read the actual UTC clock (`date -u +%Y-%m-%dT%H:%M:%SZ`). Check out `AbstractEyes/8.8.8` at the pinned head commit SHA of `edition-01`.
+2. Refuse hostile `.llm` paths. Do not rely on a surviving scratch directory, cached image, or an earlier conversation's state.
+3. Materialize the render: `python3 engine.py materialize --root WORKDIR`. Copy `WORKDIR/state/current.png` to an anonymized scratch directory outside the repository (`SCRATCH/canvas.png`). Run `python3 engine.py inspect --root WORKDIR --now ACTUAL_UTC_ISO`. Use its `slot`, `channel`, `base_hash`, `deadline`, and eligibility. The edition starts `2026-12-21T23:00:00Z`. Slots are elapsed UTC hours; local daylight-saving changes do not reset the cycle.
 4. If it is before the epoch, stop without writing. If the current slot was already finalized (`eligible: false`), stop without writing. Do not make additional drawings to fill historical gaps. The engine records skipped slots as missed arrivals when it advances.
 
 ## Ask one artist
 
-Define and invoke one fresh read-only subagent (`enable_write_tools: false`, `enable_mcp_tools: false`, `enable_subagent_tools: false`, `Model: "inherit"`, fresh conversation with no inherited context). Its entire task consists of:
+Invoke one fresh isolated artist process in the empty scratch directory containing only `canvas.png` (GitHub Copilot CLI via `copilot-requests: write` / `COPILOT_GITHUB_TOKEN`, or an OpenAI-compatible vision endpoint if `ARTIST_API_KEY` or `HF_TOKEN` is configured). Its entire input consists of:
 
-- The anonymized path to the materialized current PNG (`SCRATCH/canvas.png`), with permission to call `view_file` on that single image only.
+- The materialized `canvas.png` image.
 - The assigned channel (`red`, `green`, or `blue`).
 - The complete short `artist/CHARTER.md`.
 - The action schema from `artist/action.schema.json` (omitting the `$id` repository URL).
 - An instruction to return only one raw JSON action and use no other data or tools besides viewing the supplied image.
 
-Do not include the slot number, clock, repository name, branch name, this procedure, the README, previous explanations, the archive, curatorial hypotheses, credentials, or the parent conversation. Do not give example strokes or aesthetic suggestions. Do not ask for a rationale. Do not use the controller's own artistic answer as a fallback. Context isolation is achieved by a bounded invocation; the shared runtime is not claimed to be a security sandbox.
+Do not include the slot number, clock, repository name, branch name, this procedure, the README, previous explanations, the archive, curatorial hypotheses, credentials, or any prior run's conversation. Do not give example strokes or aesthetic suggestions. Do not ask for a rationale. Do not use the controller's own artistic answer as a fallback.
 
-If the fresh invocation or image-view capability is unavailable, record `artist_unavailable` as a fault for this slot. If its response is not a valid action, record `invalid_action`; do not request another artistic answer. A pass must be explicit. A valid stroke with zero visible difference is still a stroke.
+If the artist backend encounters an auth/configuration blocker, fail the workflow run without committing a spurious fault. If the artist is temporarily unavailable at runtime, record `artist_unavailable` as a fault for this slot. If its response is not a valid action, record `invalid_action`; do not request another artistic answer. A pass must be explicit. A valid stroke with zero visible difference is still a stroke.
 
 ## Validate against the actual clock
 

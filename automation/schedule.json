@@ -1,13 +1,15 @@
 {
   "schema": "8.8.8/schedule-receipt/1",
-  "provider": "Antigravity Scheduled Triggers",
-  "title": "8.8.8 hourly artist",
-  "is_enabled": false,
+  "provider": "GitHub Actions",
+  "workflow": ".github/workflows/hourly-arrival.yml",
+  "branch": "edition-01",
+  "title": "8.8.8 Hourly Arrival",
+  "is_enabled": true,
   "schedule": "2 * * * *",
   "timing_mode": "cron",
-  "timezone": "America/Los_Angeles",
-  "first_intended_run_local": "2026-12-21T16:02:00-08:00",
-  "recorded_at": "2026-12-21T23:09:00Z",
-  "note": "Scheduled trigger registration failed at setup (TriggerService failed_precondition: owner holds no valid offline OAuth grant). Recurring hourly arrivals are not yet enabled until the owner authorizes scheduled triggers.",
+  "timezone": "UTC",
+  "first_intended_run_utc": "2026-12-22T00:02:00Z",
+  "recorded_at": "2026-12-21T23:22:00Z",
+  "note": "Scheduled on the default branch edition-01 via GitHub Actions. Creation does not assert any future run has executed; consult turns and GitHub Actions run logs.",
   "automated_run_verified_at_creation": false
 }
