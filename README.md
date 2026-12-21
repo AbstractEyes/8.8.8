@@ -24,7 +24,7 @@ Eight arrivals may change red. Eight may change green. Eight may change blue. Th
 | **G** | 08–15 | Change green; preserve red and blue. |
 | **B** | 16–23 | Change blue; preserve red and green. |
 
-**Edition 01 epoch:** December 1, 2026 at **7:00 PM America/Chicago** (`2026-12-02T01:00:00Z`). The first mark occupies slot 00. The hourly controller is enabled, with its first scheduled arrival at **8:00 PM America/Chicago on December 1, 2026**. Each run reads the current canvas and commissions one fresh artist. Scheduled and actual execution times are kept separately in the record.
+**Edition 01 epoch:** December 21, 2026 at **3:00 PM America/Los_Angeles** (`2026-12-21T23:00:00Z`), forked from the pre-turn baseline (`f46aaf9`) of [0xF1FA/8.8.8](https://github.com/0xF1FA/8.8.8). The founding mark occupies slot 00; recurring hourly arrivals begin from **4:00 PM America/Los_Angeles on December 21, 2026** once the scheduled trigger is enabled (see [automation/schedule.json](automation/schedule.json)). Each run reads the current canvas and commissions one fresh artist. Scheduled and actual execution times are kept separately in the record.
 
 Slots follow elapsed hours. A pass consumes its slot. A missed or failed arrival remains a gap in the record. The clock continues, and the canvas does not reset at the end of a day.
 

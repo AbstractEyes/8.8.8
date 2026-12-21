@@ -4,7 +4,7 @@ The engine renders and records one externally supplied artist action. It does no
 
 ## Clock and state
 
-Edition one begins at `2026-12-02T01:00:00Z`, which is December 1, 2026 at 7 PM in America/Chicago. Slot zero begins at that instant. Each slot lasts 3,600 elapsed seconds. Slots 0–7 in each 24-slot cycle use red, 8–15 use green, and 16–23 use blue. The canvas persists across cycles.
+Edition one begins at `2026-12-21T23:00:00Z`, which is December 21, 2026 at 3:00 PM in America/Los_Angeles. Slot zero begins at that instant. Each slot lasts 3,600 elapsed seconds. Slots 0–7 in each 24-slot cycle use red, 8–15 use green, and 16–23 use blue. The canvas persists across cycles.
 
 A slot accepts an artist action from its start, inclusive, until its deadline, exclusive. A pass consumes the slot. Faults consume their recorded slots and do not move the color clock. When the controller resolves a later slot, unrecorded intervening slots become `missed_slot` faults.
 
@@ -38,7 +38,7 @@ The examples assume the working directory is the repository root. Obtain `NOW` f
 Initialize a new edition once:
 
 ```sh
-python engine.py init --root . --epoch 2026-12-02T01:00:00Z
+python engine.py init --root . --epoch 2026-12-21T23:00:00Z
 ```
 
 Initialization refuses to replace an existing canonical canvas.

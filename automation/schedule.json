@@ -1,15 +1,13 @@
 {
   "schema": "8.8.8/schedule-receipt/1",
-  "provider": "ChatGPT Automations",
+  "provider": "Antigravity Scheduled Triggers",
   "title": "8.8.8 hourly artist",
-  "is_enabled": true,
-  "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/Chicago:20261201T200000\nRRULE:FREQ=HOURLY;INTERVAL=1;BYMINUTE=0;BYSECOND=0\nEND:VEVENT",
-  "timing_mode": "exact_schedule",
-  "timezone": "America/Chicago",
-  "next_run_time_at_creation": "2026-12-01T20:00:00-06:00",
-  "created_at": "2026-12-02T00:54:14.091178+00:00",
-  "environment_selection": "inherited",
-  "environment_details_available": false,
-  "note": "Creation confirmed. This receipt does not assert any future run has executed; consult turns and the automation run record.",
+  "is_enabled": false,
+  "schedule": "2 * * * *",
+  "timing_mode": "cron",
+  "timezone": "America/Los_Angeles",
+  "first_intended_run_local": "2026-12-21T16:02:00-08:00",
+  "recorded_at": "2026-12-21T23:09:00Z",
+  "note": "Scheduled trigger registration failed at setup (TriggerService failed_precondition: owner holds no valid offline OAuth grant). Recurring hourly arrivals are not yet enabled until the owner authorizes scheduled triggers.",
   "automated_run_verified_at_creation": false
 }

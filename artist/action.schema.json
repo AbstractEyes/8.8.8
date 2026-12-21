@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/0xF1FA/8.8.8/blob/main/artist/action.schema.json",
+  "$id": "https://github.com/AbstractEyes/8.8.8/blob/edition-01/artist/action.schema.json",
   "title": "One arrival",
   "oneOf": [
     {
