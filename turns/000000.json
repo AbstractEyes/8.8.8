@@ -1,0 +1,61 @@
+{
+  "action": {
+    "action": "stroke",
+    "opacity": 0.92,
+    "path": [
+      [
+        0.24,
+        0.62
+      ],
+      [
+        0.38,
+        0.56
+      ],
+      [
+        0.46,
+        0.34
+      ],
+      [
+        0.59,
+        0.29
+      ],
+      [
+        0.68,
+        0.38
+      ],
+      [
+        0.63,
+        0.51
+      ],
+      [
+        0.76,
+        0.57
+      ],
+      [
+        0.71,
+        0.67
+      ]
+    ],
+    "target": 228,
+    "width_pixels": 8
+  },
+  "after_pixel_sha256": "84894a0d7324223f24be88f6045feb99570e8097c62e032956db35bdb8f790f0",
+  "base_revision": "ff021757ecfe4de009197524f087e50718dc633d58a057f0a7c91529a4692680",
+  "before_pixel_sha256": "bbd05cf6097ac9b1f89ea29d2542c1b7b67ee46848393895f5a9e43fa1f621e5",
+  "changed_pixels": 9712,
+  "channel": "red",
+  "charter": "8.8.8/charter/v1",
+  "cycle": 0,
+  "deadline": "2026-12-22T00:00:00.000000Z",
+  "fault": null,
+  "footprint_pixels": 9712,
+  "observed_at": "2026-12-21T23:09:27.000000Z",
+  "provenance": "founding mark: operator-authored in slot 0 during setup; subsequent arrivals use fresh isolated read-only subagents",
+  "renderer": "integer-grid-4x4-v1",
+  "result_revision": "06ff0252315e72f97c2c5000d262a9b9677416a25039cbb47807e1e93876021e",
+  "scheduled_for": "2026-12-21T23:00:00.000000Z",
+  "schema": "8.8.8/turn/v1",
+  "slot": 0,
+  "slot_in_cycle": 0,
+  "status": "stroke"
+}
