@@ -1,0 +1,22 @@
+{
+  "action": null,
+  "after_pixel_sha256": "8cf7492ea9b8314104ee113fa083b42f66c3e98477363edb83db906c838a0b68",
+  "base_revision": "eedb4c904e49fa4ff5acfedfc94149e9c9f8500d626080d740d6e7aaaa33af0c",
+  "before_pixel_sha256": "8cf7492ea9b8314104ee113fa083b42f66c3e98477363edb83db906c838a0b68",
+  "changed_pixels": 0,
+  "channel": "blue",
+  "charter": "8.8.8/charter/v1",
+  "cycle": 9,
+  "deadline": "2026-12-31T23:00:00.000000Z",
+  "fault": "artist_unavailable",
+  "footprint_pixels": 0,
+  "observed_at": "2026-12-31T22:11:50.000000Z",
+  "provenance": "GitHub Actions hourly controller; run 53046487265; backend=copilot",
+  "renderer": "integer-grid-4x4-v1",
+  "result_revision": "daeeb5bdb81c36f267e027985298f662614a0c7cdf4a0a944b7c4582d7af24d2",
+  "scheduled_for": "2026-12-31T22:00:00.000000Z",
+  "schema": "8.8.8/turn/v1",
+  "slot": 239,
+  "slot_in_cycle": 23,
+  "status": "fault"
+}
