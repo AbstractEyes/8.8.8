@@ -1,0 +1,41 @@
+{
+  "action": {
+    "action": "stroke",
+    "opacity": 0.6,
+    "path": [
+      [
+        0.2,
+        0.12
+      ],
+      [
+        0.3,
+        0.1
+      ],
+      [
+        0.4,
+        0.12
+      ]
+    ],
+    "target": 120,
+    "width_pixels": 10
+  },
+  "after_pixel_sha256": "fd6c45055d639acaa199a6941cbbeeff5e67943cd2d72f3a379cc5b5d8ec12b7",
+  "base_revision": "d94faedeef00b47bde6eab9f912f17ad49882874c75a6f00203e7b0e3691da11",
+  "before_pixel_sha256": "43afa66cb5354d33554948799e54de5ba1d20294ac3357dababe522ea443dd32",
+  "changed_pixels": 2385,
+  "channel": "green",
+  "charter": "8.8.8/charter/v1",
+  "cycle": 11,
+  "deadline": "2027-01-02T09:00:00.000000Z",
+  "fault": null,
+  "footprint_pixels": 2385,
+  "observed_at": "2027-01-02T08:14:43.000000Z",
+  "provenance": "GitHub Actions hourly controller; run 53270856101; isolated visual artist via GitHub Copilot CLI (GITHUB_TOKEN)",
+  "renderer": "integer-grid-4x4-v1",
+  "result_revision": "9d03953791f370dfdeb5b66ad92a6b9d638201a27210021135da151f352aab4c",
+  "scheduled_for": "2027-01-02T08:00:00.000000Z",
+  "schema": "8.8.8/turn/v1",
+  "slot": 273,
+  "slot_in_cycle": 9,
+  "status": "stroke"
+}
